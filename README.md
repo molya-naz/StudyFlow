@@ -70,7 +70,7 @@ Live application: [Live application link, if available]
 
 ## AI assistance disclosure
 
-AI assistance was used during the project to plan the StudyFlow scope and page structure; create and refine the semantic HTML and responsive CSS; implement task management, localStorage persistence, dashboard updates, form validation, and the DummyJSON Quotes API integration; review the application against the midterm requirements; test behavior in a browser; and draft the project documentation. The AI assistant contributed code and review suggestions, but did not make decisions about student identities or individual team contributions. Team members must verify the submitted work, understand the full codebase, accurately document their own contributions, and update this disclosure if they use additional AI assistance.
+We used AI tools during the project to help with planning, coding, fixing errors, and testing. AI also helped us review the project and prepare the documentation. We checked the code and tested the website ourselves. We are responsible for understanding the project and explaining our work during the presentation.
 
 ## Final submission checklist
 
