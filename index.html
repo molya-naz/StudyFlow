@@ -1,0 +1,143 @@
+<!--
+Student Names: Nazymkhan Moldir, Abdrakhman Aruzhan, Askarbek Yeldos
+Student IDs: 240116020, 240116010, 240116059
+Course: PED 379 — Web Programming
+Section: 03-p
+Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StudyFlow helps university students organize coursework, deadlines, and study progress."
+    />
+    <title>StudyFlow | Study Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="#dashboard" aria-label="StudyFlow home">StudyFlow</a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#planner">Study planner</a></li>
+          <li><a href="#progress">Progress</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="dashboard" aria-labelledby="dashboard-heading">
+        <h1 id="dashboard-heading">Your study dashboard</h1>
+        <p>Keep track of your coursework and make steady progress.</p>
+
+        <div aria-label="Task summary">
+          <article>
+            <h2>Tasks to do</h2>
+            <p><span id="task-count">0</span> tasks</p>
+          </article>
+          <article>
+            <h2>Due soon</h2>
+            <p><span id="due-soon-count">0</span> tasks</p>
+          </article>
+          <article>
+            <h2>Completed</h2>
+            <p><span id="completed-count">0</span> tasks</p>
+          </article>
+        </div>
+
+        <article id="quote-card" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">A little encouragement</h2>
+          <p id="quote-status" role="status" aria-live="polite">Loading a motivational quote...</p>
+          <figure id="quote-content" hidden>
+            <blockquote id="quote-text"></blockquote>
+            <figcaption id="quote-author"></figcaption>
+          </figure>
+          <button id="quote-retry" type="button" disabled>Try another quote</button>
+        </article>
+      </section>
+
+      <section id="tasks" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Task management</h2>
+        <p>View and manage your coursework tasks.</p>
+
+        <ul id="task-list" aria-live="polite">
+          <li id="empty-task-message">No tasks yet. Add a task to get started.</li>
+        </ul>
+
+        <section aria-labelledby="add-task-heading">
+          <h3 id="add-task-heading">Add a task</h3>
+          <form id="task-form">
+            <div>
+              <label for="task-title">Task title</label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div>
+              <label for="task-course">Course</label>
+              <input
+                type="text"
+                id="task-course"
+                name="course"
+                required
+                maxlength="60"
+              />
+            </div>
+
+            <div>
+              <label for="task-due-date">Due date</label>
+              <input
+                type="date"
+                id="task-due-date"
+                name="dueDate"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <button type="submit">Add task</button>
+            <p id="form-message" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+
+      <section id="planner" aria-labelledby="planner-heading">
+        <h2 id="planner-heading">Study planner</h2>
+        <p>Plan around your upcoming deadlines.</p>
+        <ul id="upcoming-task-list" aria-live="polite">
+          <li id="empty-upcoming-message">Your upcoming deadlines will appear here.</li>
+        </ul>
+      </section>
+
+      <section id="progress" aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Study progress</h2>
+        <p>Completed tasks: <span id="progress-count">0</span></p>
+        <progress id="progress-bar" value="0" max="1">0%</progress>
+      </section>
+    </main>
+
+    <footer>
+      <p>StudyFlow — one step at a time.</p>
+    </footer>
+  </body>
+</html>

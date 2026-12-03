@@ -1,0 +1,491 @@
+/*
+Student Names: Nazymkhan Moldir, Abdrakhman Aruzhan, Askarbek Yeldos
+Student IDs: 240116020, 240116010, 240116059
+Course: PED 379 — Web Programming
+Section: 03-p
+Assignment: Midterm 2 Project
+*/
+
+:root {
+  color-scheme: light;
+  --color-background: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-sidebar: #fcebf2;
+  --color-pink: #e783aa;
+  --color-pink-dark: #bf527e;
+  --color-pink-light: #fff3f7;
+  --color-blue: #dceefa;
+  --color-blue-dark: #6592b2;
+  --color-text: #303848;
+  --color-muted: #788395;
+  --color-border: #e8edf3;
+  --shadow-card: 0 8px 24px rgb(46 64 88 / 7%);
+  --radius-card: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  width: 248px;
+  flex-direction: column;
+  gap: 42px;
+  padding: 34px 22px;
+  background: var(--color-sidebar);
+  border-right: 1px solid #f5dce7;
+}
+
+header > a {
+  color: var(--color-pink-dark);
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+nav ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #596173;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: rgb(255 255 255 / 75%);
+  color: var(--color-pink-dark);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(calc(100% - 312px), 1120px);
+  gap: 26px;
+  margin: 0 auto 0 calc(248px + max(32px, (100vw - 248px - 1120px) / 2));
+  padding: 42px 0;
+}
+
+main > section,
+main > section > section {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  margin-bottom: 18px;
+  font-size: 1.08rem;
+}
+
+main > section > p {
+  margin-bottom: 20px;
+  color: var(--color-muted);
+}
+
+#dashboard {
+  padding: 32px;
+  border: 0;
+  background: linear-gradient(120deg, #fff5f8 0%, #f0f8ff 100%);
+}
+
+#dashboard > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+#dashboard article {
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 82%);
+}
+
+#dashboard article h2 {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+#dashboard article p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+#dashboard article span {
+  color: var(--color-pink-dark);
+}
+
+#quote-card {
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: rgb(255 255 255 / 88%);
+}
+
+#quote-card h2 {
+  color: var(--color-pink-dark);
+  font-size: 1rem;
+}
+
+#quote-card > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+#quote-content {
+  margin: 0;
+}
+
+#quote-content blockquote {
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+#quote-author {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#quote-retry {
+  min-height: 38px;
+  margin-top: 14px;
+  padding: 7px 14px;
+  background: var(--color-blue-dark);
+  font-size: 0.9rem;
+}
+
+#quote-retry:hover:not(:disabled) {
+  background: #527d9d;
+}
+
+#quote-retry:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+#task-list,
+#upcoming-task-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+#task-list li,
+#upcoming-task-list li {
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #fcfdff;
+}
+
+#empty-task-message,
+#empty-upcoming-message {
+  color: var(--color-muted);
+}
+
+#tasks > section {
+  margin-top: 26px;
+  background: #fffafd;
+}
+
+#task-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#task-form > div {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+label {
+  color: #515c6e;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  outline: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-blue-dark);
+  box-shadow: 0 0 0 3px rgb(101 146 178 / 15%);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--color-pink-dark);
+  box-shadow: 0 0 0 3px rgb(191 82 126 / 12%);
+}
+
+button {
+  justify-self: start;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-pink);
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+  background: var(--color-pink-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-blue-dark);
+  outline-offset: 3px;
+}
+
+#form-message {
+  align-self: center;
+  margin: 0;
+  color: var(--color-pink-dark);
+  font-size: 0.9rem;
+}
+
+.edit-form-message {
+  margin: 0;
+  color: var(--color-pink-dark);
+  font-size: 0.9rem;
+}
+
+#progress {
+  background: linear-gradient(120deg, #ffffff 0%, #f3faff 100%);
+}
+
+#progress > p {
+  margin: 12px 0;
+  color: var(--color-muted);
+}
+
+#progress-count {
+  color: var(--color-blue-dark);
+  font-weight: 750;
+}
+
+#progress-bar {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-blue);
+  accent-color: var(--color-pink);
+}
+
+#progress-bar::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--color-blue);
+}
+
+#progress-bar::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-blue-dark), var(--color-pink));
+}
+
+#progress-bar::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-blue-dark), var(--color-pink));
+}
+
+footer {
+  margin-left: 248px;
+  padding: 0 32px 28px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  header {
+    position: static;
+    width: 100%;
+    gap: 14px;
+    padding: 18px 22px;
+    border-right: 0;
+    border-bottom: 1px solid #f5dce7;
+  }
+
+  header > a {
+    font-size: 1.45rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  nav a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  main {
+    width: min(100% - 32px, 620px);
+    gap: 18px;
+    margin: 0 auto;
+    padding: 22px 0;
+  }
+
+  main > section,
+  main > section > section {
+    padding: 22px;
+  }
+
+  #dashboard {
+    padding: 24px;
+  }
+
+  #dashboard > div {
+    gap: 10px;
+  }
+
+  #dashboard article {
+    padding: 14px;
+  }
+
+  #dashboard article p {
+    font-size: 1.25rem;
+  }
+
+  footer {
+    margin-left: 0;
+    padding: 0 16px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  #dashboard > div,
+  #task-form {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboard > div article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #dashboard > div article h2 {
+    margin: 0;
+  }
+
+  #dashboard > div article p {
+    white-space: nowrap;
+  }
+
+  #task-form button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
